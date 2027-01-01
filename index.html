@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="Aprende a tocar guitarra offline. Acordes, canciones, metrónomo y rasgueos.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Guitarra Offline</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>🎸 Guitarra Offline</h1>
+      <p class="subtitle">Aprende · Practica · Sin internet</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="songs">🎵 Canciones</button>
+      <button class="tab" data-tab="chords">🖐️ Acordes</button>
+      <button class="tab" data-tab="lessons">📖 Lecciones</button>
+      <button class="tab" data-tab="practice">⏱️ Práctica</button>
+    </nav>
+
+    <!-- CANCIONES -->
+    <section id="songs-tab" class="tab-content active">
+      <div class="search-box">
+        <input type="text" id="search-songs" placeholder="Buscar canción o artista..." autocomplete="off">
+      </div>
+      <div class="filter-chips" id="song-filters">
+        <button class="chip active" data-level="all">Todas</button>
+        <button class="chip" data-level="principiante">Principiante</button>
+        <button class="chip" data-level="intermedio">Intermedio</button>
+      </div>
+      <div id="songs-list" class="songs-list"></div>
+    </section>
+
+    <!-- ACORDES -->
+    <section id="chords-tab" class="tab-content">
+      <div class="chord-categories">
+        <button class="chip active" data-cat="all">Todos</button>
+        <button class="chip" data-cat="mayores">Mayores</button>
+        <button class="chip" data-cat="menores">Menores</button>
+        <button class="chip" data-cat="septimas">Séptimas</button>
+        <button class="chip" data-cat="otros">Otros</button>
+      </div>
+      <div id="chords-grid" class="chords-grid"></div>
+    </section>
+
+    <!-- LECCIONES -->
+    <section id="lessons-tab" class="tab-content">
+      <div id="lessons-list" class="lessons-list"></div>
+    </section>
+
+    <!-- PRÁCTICA: Metrónomo + Rasgueos -->
+    <section id="practice-tab" class="tab-content">
+      <div class="practice-card">
+        <h3>⏱️ Metrónomo</h3>
+        <div class="metro-display">
+          <div class="metro-bpm" id="metro-bpm">80</div>
+          <div class="metro-label">BPM</div>
+        </div>
+        <div class="metro-beats" id="metro-beats">
+          <span class="beat" data-beat="1"></span>
+          <span class="beat" data-beat="2"></span>
+          <span class="beat" data-beat="3"></span>
+          <span class="beat" data-beat="4"></span>
+        </div>
+        <div class="metro-controls">
+          <button class="metro-btn" id="metro-minus">−</button>
+          <input type="range" id="metro-slider" min="40" max="200" value="80">
+          <button class="metro-btn" id="metro-plus">+</button>
+        </div>
+        <button class="btn-play" id="metro-toggle">▶ Iniciar</button>
+      </div>
+
+      <div class="practice-card">
+        <h3>🎸 Patrones de rasgueo</h3>
+        <p class="hint-text">Escucha el ritmo e imítalo con la mano derecha.</p>
+        <div id="strum-patterns" class="strum-patterns"></div>
+      </div>
+    </section>
+
+    <!-- VISTA CANCIÓN -->
+    <section id="song-view" class="overlay-view">
+      <div class="overlay-header">
+        <button class="back-btn" id="back-from-song">←</button>
+        <div class="overlay-title">
+          <h2 id="song-title"></h2>
+          <p id="song-artist"></p>
+        </div>
+      </div>
+      <div class="song-meta" id="song-meta"></div>
+      <div class="chord-legend" id="song-chords-used"></div>
+      <div class="song-body" id="song-body"></div>
+      <div class="strum-section" id="strum-section"></div>
+    </section>
+
+    <!-- VISTA ACORDE -->
+    <section id="chord-view" class="overlay-view">
+      <div class="overlay-header">
+        <button class="back-btn" id="back-from-chord">←</button>
+        <h2 id="chord-name"></h2>
+      </div>
+      <div class="chord-detail" id="chord-detail"></div>
+      <div class="chord-tips" id="chord-tips"></div>
+    </section>
+
+    <!-- VISTA LECCIÓN -->
+    <section id="lesson-view" class="overlay-view">
+      <div class="overlay-header">
+        <button class="back-btn" id="back-from-lesson">←</button>
+        <h2 id="lesson-title"></h2>
+      </div>
+      <div class="lesson-body" id="lesson-body"></div>
+    </section>
+
+    <footer class="footer">
+      <p>100% offline · Practica todos los días 🎸</p>
+    </footer>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
