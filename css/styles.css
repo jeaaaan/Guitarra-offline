@@ -1,0 +1,462 @@
+:root {
+  --bg: #0f0f1a;
+  --surface: #1a1a2e;
+  --surface2: #252542;
+  --text: #e8e8f0;
+  --muted: #9898b0;
+  --primary: #e94560;
+  --accent: #0f9b8e;
+  --gold: #f0a500;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.45;
+}
+
+#app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
+
+.header {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  padding: 20px 16px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--surface2);
+}
+.header h1 { font-size: 1.5rem; margin-bottom: 2px; }
+.subtitle { font-size: 0.85rem; color: var(--muted); }
+
+.tabs {
+  display: flex;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--surface2);
+}
+.tab {
+  flex: 1;
+  padding: 12px 6px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+.tab-content { display: none; padding: 12px; padding-bottom: 40px; }
+.tab-content.active { display: block; }
+
+.search-box input {
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.filter-chips, .chord-categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+.chip {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--surface2);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+/* Songs list */
+.songs-list { display: flex; flex-direction: column; gap: 8px; }
+.song-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.12s;
+}
+.song-card:active { transform: scale(0.98); }
+.song-card h3 { font-size: 1rem; margin-bottom: 2px; }
+.song-card .artist { font-size: 0.85rem; color: var(--muted); }
+.song-card .level {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface2);
+  color: var(--accent);
+  font-weight: 600;
+}
+.song-card .level.principiante { color: #22c55e; }
+.song-card .level.intermedio { color: var(--gold); }
+
+/* Chords grid */
+.chords-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.chord-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+}
+.chord-card:active { background: var(--surface2); }
+.chord-card .name { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+.chord-mini { display: flex; justify-content: center; }
+
+/* Chord diagram */
+.chord-diagram {
+  display: inline-block;
+  font-family: monospace;
+}
+.chord-diagram svg { display: block; }
+
+/* Lessons */
+.lessons-list { display: flex; flex-direction: column; gap: 10px; }
+.lesson-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+}
+.lesson-card:active { background: var(--surface2); }
+.lesson-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.lesson-card p { font-size: 0.85rem; color: var(--muted); }
+.lesson-num {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+/* Overlay views */
+.overlay-view {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 100;
+  overflow-y: auto;
+  max-width: 480px;
+  margin: 0 auto;
+  left: 0; right: 0;
+}
+.overlay-view.active { display: block; }
+
+.overlay-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--surface2);
+}
+.overlay-header h2 { font-size: 1.1rem; flex: 1; }
+.overlay-title h2 { font-size: 1.05rem; }
+.overlay-title p { font-size: 0.8rem; color: var(--muted); }
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.song-meta {
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chord-legend {
+  padding: 8px 16px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--surface2);
+}
+.chord-legend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 70px;
+}
+.chord-legend-item .cn { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+
+.song-body {
+  padding: 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.song-body .chord-line {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.song-body .lyric-line { color: var(--text); margin-bottom: 10px; }
+
+.strum-section {
+  padding: 12px 16px 30px;
+  background: var(--surface);
+  margin: 10px 12px 20px;
+  border-radius: var(--radius);
+}
+.strum-section h4 { margin-bottom: 8px; color: var(--accent); }
+.strum-pattern {
+  font-family: monospace;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Chord detail */
+.chord-detail {
+  padding: 24px 16px;
+  text-align: center;
+}
+.chord-detail .big-diagram { margin: 0 auto 16px; }
+.chord-detail .fingering {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.chord-tips {
+  padding: 0 16px 30px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.chord-tips strong { color: var(--text); }
+
+/* Lesson body */
+.lesson-body {
+  padding: 16px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.lesson-body h3 { margin: 18px 0 8px; color: var(--accent); font-size: 1.05rem; }
+.lesson-body p { margin-bottom: 10px; color: var(--muted); }
+.lesson-body ul { margin: 8px 0 12px 18px; color: var(--muted); }
+.lesson-body li { margin-bottom: 4px; }
+.lesson-body .tip {
+  background: var(--surface);
+  border-left: 3px solid var(--gold);
+  padding: 10px 12px;
+  margin: 12px 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+}
+.lesson-body .chords-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+  justify-content: center;
+}
+
+.footer {
+  text-align: center;
+  padding: 16px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.empty { text-align: center; padding: 40px 16px; color: var(--muted); }
+
+/* ===== Práctica / Metrónomo ===== */
+.practice-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  margin-bottom: 14px;
+}
+.practice-card h3 {
+  margin-bottom: 14px;
+  font-size: 1.1rem;
+}
+.hint-text {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.metro-display {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.metro-bpm {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+.metro-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.metro-beats {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.metro-beats .beat {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface2);
+  transition: background 0.08s, transform 0.08s;
+}
+.metro-beats .beat.active {
+  background: var(--primary);
+  transform: scale(1.25);
+}
+.metro-beats .beat.active.accent {
+  background: var(--gold);
+}
+
+.metro-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.metro-controls input[type="range"] {
+  flex: 1;
+  accent-color: var(--primary);
+}
+.metro-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 1.4rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-play {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-play.playing {
+  background: var(--accent);
+}
+
+/* Strum patterns list */
+.strum-patterns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.strum-item {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.strum-item .pattern-visual {
+  font-family: monospace;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  flex: 1;
+  color: var(--accent);
+}
+.strum-item .pattern-name {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 2px;
+}
+.strum-play-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.strum-play-btn.playing {
+  background: var(--accent);
+}
+
+/* Song strum with play */
+.strum-section .strum-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.strum-section .btn-sm {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.strum-section .btn-sm.secondary {
+  background: var(--surface2);
+  color: var(--text);
+}
